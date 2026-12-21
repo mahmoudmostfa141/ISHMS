@@ -33,7 +33,7 @@ builder.Services.AddSwaggerGen(options =>
         Version = "v1"
     });
 
-    // ‰÷Ì› “—«— Authorize ›Ì Swagger
+    // √§√ñ√≠√ù √í√ë√á√ë Authorize √ù√≠ Swagger
     options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
     {
         Name = "Authorization",
@@ -41,8 +41,8 @@ builder.Services.AddSwaggerGen(options =>
         Scheme = "Bearer",
         BearerFormat = "JWT",
         In = ParameterLocation.Header,
-        Description = "«ﬂ »: Bearer {token}"
-        // „À«·: Bearer eyJhbGciOiJIUzI1NiIs...
+        Description = "√á√ü√ä√à: Bearer {token}"
+        // √£√ã√á√°: Bearer eyJhbGciOiJIUzI1NiIs...
     });
 
     options.AddSecurityRequirement(new OpenApiSecurityRequirement
@@ -202,7 +202,7 @@ builder.Services.AddCors(options =>
     {
         policy.WithOrigins(
                 "http://localhost:3000",
-              // ÷Ì› «·—«»ÿ «·ÕﬁÌﬁÌ ··›—Ê‰  »⁄œÌ‰
+              // √ñ√≠√ù √á√°√ë√á√à√ò √á√°√ç√û√≠√û√≠ √°√°√ù√ë√¶√§√ä √à√ö√è√≠√§
               "http://127.0.0.1:3000"
               )
               .AllowAnyHeader()
