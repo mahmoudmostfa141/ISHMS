@@ -1,27 +1,44 @@
-﻿using System.ComponentModel.DataAnnotations;
-using ISHMS.Core.Constants.Enums;
+﻿using ISHMS.Core.Constants.Enums;
+using ISHMS.Core.Enums;
+using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace ISHMS.Core.Models;
 
 public class Patient
 {
-    [Key]
     public int Id { get; set; }
 
-    [Required(ErrorMessage = "Full name is required")]
-    [StringLength(100)]
     public string FullName { get; set; }
-
-    [Range(0, 120)]
     public int Age { get; set; }
-
-    [Required]
     public DateTime DateOfBirth { get; set; }
 
-    [Required]
-    public PatientStatus CurrentStatus { get; set; } = PatientStatus.Stable;
-
+    // ✅ مضافة — كانت مفقودة
     public DateTime AdmittedAt { get; set; } = DateTime.UtcNow;
 
-    public ICollection<VitalSign>? VitalSigns { get; set; }
+    // ✅ مضافة — كانت مفقودة
+    public PatientStatus CurrentStatus { get; set; } = PatientStatus.Stable;
+
+    // ✅ مضافة — كانت مفقودة
+    public int NewsScore { get; set; } = 0;
+
+    // Background & Treatment
+    public string? Background { get; set; }
+    public string? PreviousMedications { get; set; }
+    public string? CurrentTreatment { get; set; }
+
+    // Relations
+    public int? BedId { get; set; }
+
+    [ForeignKey("BedId")]
+    public Bed? Bed { get; set; }
+
+    // ✅ مضافة — Navigation Property للـ VitalSigns
+    public ICollection<VitalSign> VitalSigns { get; set; } = new List<VitalSign>();
+
+    public PatientFlowStatus FlowStatus { get; set; } = PatientFlowStatus.New;
+
+    public ICollection<PatientTask>? Tasks { get; set; }      // جديد
+    public ICollection<Alert>? Alerts { get; set; }           //  جديد
+    public ICollection<MedicalReport>? MedicalReports { get; set; } //  جديد
 }
